@@ -53,7 +53,10 @@ def require_admin(authorization: Optional[str] = Header(default=None)) -> None:
         if authorization is not None and authorization.startswith(prefix)
         else ""
     )
-    if not supplied_token or not hmac.compare_digest(supplied_token, admin_token):
+    # Compare bytes: compare_digest raises TypeError on non-ASCII str values.
+    if not supplied_token or not hmac.compare_digest(
+        supplied_token.encode("utf-8"), admin_token.encode("utf-8")
+    ):
         raise HTTPException(
             401,
             "Invalid or missing bearer token",

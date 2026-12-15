@@ -112,6 +112,17 @@ def test_usage_rejects_missing_or_wrong_token(
     assert response.headers["www-authenticate"] == "Bearer"
 
 
+def test_usage_rejects_non_ascii_token_with_401(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ADMIN_TOKEN", "admin-secret")
+    headers = {"Authorization": "Bearer \u00e9".encode("latin-1")}
+
+    response = TestClient(create_app()).get("/billing/usage", headers=headers)
+
+    assert response.status_code == 401
+
+
 def test_usage_returns_500_when_neon_settings_are_missing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
