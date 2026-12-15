@@ -1,0 +1,11 @@
+# Pinned runtime dependencies for the API (Render, Docker).
+# Ranges live in pyproject.toml; keep these in step with it.
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn[standard]==0.57.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+redis==8.2.1
+httpx==0.29.0
