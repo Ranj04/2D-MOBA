@@ -1,4 +1,3 @@
-enum class EHeroRole : uint8
 #pragma once
 #include "AeEnums.generated.h"
 UENUM(BlueprintType) enum class ELane : uint8 { Top, Jungle, Mid, Bot, Support };
