@@ -26,6 +26,11 @@ services:
       - JWT_TTL_SECONDS=86400
       - CORS_ORIGINS=http://localhost:3000
       - PUBLIC_WS_ORIGIN=http://localhost:8000
+      # Local dev only: the billing usage endpoint needs a token
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-dev_admin_token}
+      - NEON_API_KEY=${NEON_API_KEY:-}
+      - NEON_ORG_ID=${NEON_ORG_ID:-}
+      - NEON_PROJECT_ID=${NEON_PROJECT_ID:-}
     volumes:
       - ./services/api:/app/services/api
     depends_on:
